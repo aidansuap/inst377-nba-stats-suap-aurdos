@@ -1,7 +1,6 @@
 const express = require('express');
 const bodyParser = require('body-parser');
 const supabaseClient = require('@supabase/supabase-js');
-const { isValidStateAbbreviation } = require('usa-state-validator');
 const dotenv = require('dotenv');
 
 const app = express();
@@ -17,13 +16,13 @@ const supabaseKey = process.env.SUPABASE_KEY;
 const supabase = supabaseClient.createClient(supabaseUrl, supabaseKey);
 
 app.get('/', (req, res) => {
-  res.sendFile('public/Customers.html', { root: __dirname });
+  res.sendFile('public/Comparisons.html', { root: __dirname });
 });
 
-app.get('/customers', async (req, res) => {
-  console.log('Attempting to get all Customers');
-
-  const { data, error } = await supabase.from('customer').select();
+app.get('/comparisons', async (req, res) => {
+  console.log('Attempting to get all Comparisons');
+  
+  const { data, error } = await supabase.from('comparisons').select();
 
   if (error) {
     console.log(`Error: ${JSON.stringify(error)}`);
@@ -37,30 +36,24 @@ app.get('/customers', async (req, res) => {
   }
 });
 
-app.post('/customer', async (req, res) => {
-  console.log('Attempting to add Customer');
+app.post('/comparison', async (req, res) => {
+  console.log('Attempting to add Comparison');
   console.log(`Request: ${JSON.stringify(req.body)}`);
 
-  const firstName = req.body.firstName;
-  const lastName = req.body.lastName;
-  const state = req.body.state;
-
-  if (!isValidStateAbbreviation(state)) {
-    console.log(`State: ${state} is Invalid`);
-    res.statusCode = 400;
-    res.json({
-      message: `${state} is not a valid 2 Letter Abbreviation for a state`,
-    });
-    return;
-  }
+  const player1 = req.body.playerOne;
+  const player2 = req.body.playerTwo;
+ 
+  const player1ID = req.body.playerOneId;
+  const player2ID = req.body.playerTwoId;
 
   const { data, error } = await supabase
-    .from('customer')
+    .from('comparisons')
     .insert([
       {
-        customer_first_name: firstName,
-        customer_last_name: lastName,
-        customer_state: state,
+        player_one: player1,
+        player_two: player2,
+        player_one_id: player1ID, 
+        player_two_id: player2ID,
       },
     ])
     .select();
@@ -75,6 +68,26 @@ app.post('/customer', async (req, res) => {
     console.log(`Saved Data: ${JSON.stringify(data)}`);
     res.json(data);
   }
+});
+
+app.get('/stats', async (req, res) => {
+  console.log('Attempting to get player stats');
+  const season = req.query.season || 2026;
+  const isPlayoff = req.query.isPlayoff || false;
+  const url = `https://api.server.nbaapi.com/api/playertotals?season=${season}&playerId=${req.query.playerId}&isPlayoff=${isPlayoff}&page=1&pageSize=5`;
+
+  const stats = await fetch(url).then((result) => result.json());
+  res.json(stats.data);
+  
+});
+
+app.get('/players', async (req, res) => {
+    console.log('Attempting to get players');
+
+    const url = 'https://api.server.nbaapi.com/api/playertotals?season=2026&page=1&pageSize=1000&isPlayoff=False';
+    const players = await fetch(url).then((results) => results.json());
+
+    res.json(players.data);
 });
 
 app.listen(port, () => {

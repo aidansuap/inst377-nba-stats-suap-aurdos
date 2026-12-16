@@ -1,0 +1,62 @@
+async function loadPlayers(){ 
+    const players = await fetch('/players').then((results) => results.json());
+
+    players.sort((a, b) => {
+        const lastNameA = a.playerName.split(' ')[1];
+        const lastNameB = b.playerName.split(' ')[1];
+
+        if (lastNameA > lastNameB) {
+            return 1;
+        }
+        return -1;
+    });
+
+    players.forEach((player) => {
+        const optionOne = document.createElement('option');
+        optionOne.setAttribute('value', player.playerId);
+        optionOne.textContent = player.playerName;
+        document.getElementById('playerOne').appendChild(optionOne);
+
+        const optionTwo = document.createElement('option');
+        optionTwo.setAttribute('value', player.playerId);
+        optionTwo.textContent = player.playerName;
+        document.getElementById('playerTwo').appendChild(optionTwo);
+    });
+
+}
+
+async function createComparison() {
+  await fetch(`/comparison`, {
+    method: 'POST',
+    body: JSON.stringify({
+      playerOne: `${document.getElementById('playerOne').selectedOptions[0].text}`,
+      playerTwo: `${document.getElementById('playerTwo').selectedOptions[0].text}`,
+      playerOneId: `${document.getElementById('playerOne').value}`,
+      playerTwoId: `${document.getElementById('playerTwo').value}`,
+    }),
+    headers: {
+      'content-type': 'application/json',
+    },
+  }).then((result) => result.json());
+
+  await loadComparisons();
+}
+
+async function loadComparisons() {
+  const comparisons = await fetch('/comparisons').then((result) => result.json());
+  const table = document.getElementById('comparisonTable');
+  table.innerHTML = '';
+
+  comparisons.forEach((comparison) => {
+    const row = document.createElement('tr');
+    const cell = document.createElement('td');
+    cell.textContent = `${comparison.player_one} vs ${comparison.player_two}`;
+    row.appendChild(cell);
+    table.appendChild(row);
+  });
+}
+
+window.onload = () => {
+    loadPlayers();
+    loadComparisons();
+};

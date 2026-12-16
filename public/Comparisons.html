@@ -1,0 +1,21 @@
+<html>
+<head>
+    <title>INST377 - NBA Comparisons</title>
+    <script src="Comparisons.js" defer></script>
+</head>
+
+<body>
+    <h1>NBA Player Stat Comparisons</h1>
+    <form onsubmit="createComparison(); return false;">
+        <label for="playerOne">Player One:</label>
+        <select id="playerOne" required></select>
+        <br>
+        <label for="playerTwo">Player Two:</label>
+        <select id="playerTwo" required></select>
+        <br>
+        <input type="submit" value="Save to database">
+    </form>
+
+    <table id="comparisonTable"></table>
+</body>
+</html>
