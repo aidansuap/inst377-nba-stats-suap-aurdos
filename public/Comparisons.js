@@ -75,6 +75,8 @@ async function showStats(){
 
     table.appendChild(row);
   });
+
+  createChart(players[0], players[1])
 }
 
 async function loadComparisons() {
@@ -89,6 +91,34 @@ async function loadComparisons() {
     row.appendChild(cell);
     table.appendChild(row);
   });
+}
+
+function createChart(playerOne, playerTwo){
+  const statsChart = document.getElementById('statsChart');
+
+  const data = {
+    labels: ['Points', 'Assists'],
+    datasets: [{
+            label: playerOne.playerName,
+            data: [playerOne.points, playerOne.assists],
+            backgroundColor: 'blue'
+        }, {
+            label: playerTwo.playerName,
+            data: [playerTwo.points, playerTwo.assists],
+            backgroundColor: 'red'
+        }]
+  };
+
+  const config = {
+        type: 'bar',
+        data: data,
+    };
+  
+  if(Chart.getChart(statsChart)){
+    Chart.getChart(statsChart).destroy();
+  }
+
+  new Chart(statsChart, config);
 }
 
 window.onload = () => {

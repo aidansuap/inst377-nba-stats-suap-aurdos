@@ -2,10 +2,14 @@
 <head>
     <title>INST377 - NBA Comparisons</title>
     <script src="Comparisons.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
 </head>
 
 <body>
-    <h1>Top 50 Scorers 2025-26 NBA Player Stat Comparisons</h1>
+    <h1>NBA Player Stat Comparisons</h1>
+    <br>
+    <h3>Compare the 2025-26 stats of the NBA's top 50 scorers</h3>
+    <hr>
     <form onsubmit="createComparison(); return false;">
         <label for="playerOne">Player One:</label>
         <select id="playerOne" required></select>
@@ -17,6 +21,10 @@
     </form>
 
     <table id="statsTable"></table>
+
+    <div class="chart">
+        <canvas id="statsChart"></canvas>
+    </div>
 
     <table id="comparisonTable"></table>
 </body>
