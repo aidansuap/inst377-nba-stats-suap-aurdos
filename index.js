@@ -84,7 +84,7 @@ app.get('/stats', async (req, res) => {
 app.get('/players', async (req, res) => {
     console.log('Attempting to get players');
 
-    const url = 'https://api.server.nbaapi.com/api/playertotals?season=2026&page=2&pageSize=1000&isPlayoff=False';
+    const url = 'https://api.server.nbaapi.com/api/playertotals?season=2026&page=1&pageSize=1000&isPlayoff=False';
     const players = await fetch(url).then((results) => results.json());
 
     res.json(players.data);
