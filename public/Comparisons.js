@@ -39,7 +39,42 @@ async function createComparison() {
     },
   }).then((result) => result.json());
 
+  await showStats();
   await loadComparisons();
+}
+
+async function showStats(){
+  const playerOne = await fetch(`/stats?playerId=${document.getElementById('playerOne').value}`)
+    .then((result) => result.json());
+  const playerTwo = await fetch(`/stats?playerId=${document.getElementById('playerTwo').value}`)
+    .then((result) => result.json());
+
+    const players = [playerOne[0], playerTwo[0]];
+
+  const table = document.getElementById('statsTable');
+  table.innerHTML = `
+    <tr>
+      <th>Player</th>
+      <th>Games</th>
+      <th>Points</th>
+      <th>Field Goal Percentage</th>
+      <th>Assists</th>
+    </tr>
+  `;
+
+  players.forEach((player) => {
+    const row = document.createElement('tr');
+
+    row.innerHTML = `
+      <td>${player.playerName}</td>
+      <td>${player.games}</td>
+      <td>${player.points}</td>
+      <td>${player.fieldPercent}</td>
+      <td>${player.assists}</td>
+    `;
+
+    table.appendChild(row);
+  });
 }
 
 async function loadComparisons() {
