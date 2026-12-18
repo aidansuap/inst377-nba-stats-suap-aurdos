@@ -65,7 +65,7 @@ Returns the home page of HoopCompare.
 
 ### GET /players
 
-Retrieves NBA player statistics for the 2025-26 regular season from the NBA Statistics Go API.
+Retrieves the top 50 NBA scorers for the 2025-26 regular season.
 
 ### GET /stats
 
