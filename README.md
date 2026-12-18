@@ -125,7 +125,7 @@ There are currently no PUT, PATCH, or DELETE endpoints.
 
 ### Known Bugs and Limitations
 
-- The player dropdowns are not currently limited to the top 50 scorers.
+- The player dropdowns are currently limited to the top 50 scorers.
 - Users can compare the same player or save duplicate comparisons.
 - Saved comparisons cannot be edited, deleted, or reopened as charts.
 - The website only displays the 2025-26 regular season by default.
