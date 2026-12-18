@@ -18,7 +18,7 @@ The website has not been designed or tested for mobile browsers on iOS or Androi
 
 ## Developer Manual
 
-[Click here to view the Developer Manual.](#developer-manual-and-setup)
+[Click here to view the Developer Manual.](docs/DeveloperManual.md)
 
 ## Authors
 
