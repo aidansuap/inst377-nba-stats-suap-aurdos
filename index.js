@@ -21,7 +21,7 @@ app.get('/', (req, res) => {
 
 app.get('/comparisons', async (req, res) => {
   console.log('Attempting to get all Comparisons');
-  
+
   const { data, error } = await supabase.from('comparisons').select();
 
   if (error) {
@@ -42,7 +42,7 @@ app.post('/comparison', async (req, res) => {
 
   const player1 = req.body.playerOne;
   const player2 = req.body.playerTwo;
- 
+
   const player1ID = req.body.playerOneId;
   const player2ID = req.body.playerTwoId;
 
@@ -52,7 +52,7 @@ app.post('/comparison', async (req, res) => {
       {
         player_one: player1,
         player_two: player2,
-        player_one_id: player1ID, 
+        player_one_id: player1ID,
         player_two_id: player2ID,
       },
     ])
@@ -78,7 +78,7 @@ app.get('/stats', async (req, res) => {
 
   const stats = await fetch(url).then((result) => result.json());
   res.json(stats.data);
-  
+
 });
 
 app.get('/players', async (req, res) => {
