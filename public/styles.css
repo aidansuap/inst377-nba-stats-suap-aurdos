@@ -14,6 +14,27 @@ body {
     background-color: #020617;
 }
 
+.home {
+    text-align: center;
+}
+
+.home nav {
+    text-align: left;
+}
+
+.home p {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.home hr {
+    max-width: 800px;
+}
+
+.home .swiper {
+    margin: 0 auto;
+}
+
 h1,
 h2 {
     color: #f5f1e8;
