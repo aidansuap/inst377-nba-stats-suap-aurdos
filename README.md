@@ -1,6 +1,6 @@
 # HoopCompare
 
-HoopCompare is a website that lets users compare NBA player statistics from the 2025-26 season. Users select two players and view their stats side by side in a table and a chart. Comparisons can also be saved and viewed later. The home page displays a slideshow of the top five scorers.
+HoopCompare is a website that lets users compare NBA player statistics from the 2025-26 season. Users select two of the top 50 scorers of the 2025-26 season and view their stats side by side in a table and a chart. Comparisons can also be saved and viewed later. The home page displays a slideshow of the top five scorers.
 
 The website is designed for general managers, coaches, and fantasy basketball managers. Player statistics come from the NBA Statistics Go API, and saved comparisons are stored in Supabase.
 
@@ -11,6 +11,7 @@ The website is designed for general managers, coaches, and fantasy basketball ma
 HoopCompare is designed for desktop browsers on Windows and macOS:
 
 - Google Chrome
+- Safari
 - Microsoft Edge
 
 The website has not been designed or tested for mobile browsers on iOS or Android.
@@ -134,7 +135,7 @@ There are currently no PUT, PATCH, or DELETE endpoints.
 
 ### Roadmap for Future Development
 
-- Limit the player dropdowns to the top 50 scorers.
+- Allow for a better way to search through all NBA players.
 - Allow users to compare players across different seasons.
 - Add more statistics, including rebounds, steals, and blocks.
 - Allow users to reopen and delete saved comparisons.
